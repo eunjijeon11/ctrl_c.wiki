@@ -6,10 +6,10 @@ We are going to introduce our workflow, Pull Request policy, and schedules for o
 
 ## collaborators  
 These are our team members:
-* eunjijeon11-team leader
-* malmomal-designer
-* yeonjukim
-* Jihyeon195
-* yeonjupyo
+* ❤eunjijeon11-team leader
+* 🧡malmomal-designer
+* 💛yeonjukim
+* 💚Jihyeon195
+* 💙yeonjupyo
 
 Now, let's get started studying with this wiki!🌈
