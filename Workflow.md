@@ -3,7 +3,7 @@ Through this, you can understand deeper about our following workflow.
 
 --------------------------------------------------------
 # 1. About GitHub
-이 글은 이해를 돕기 위한 글이다. 우리 팀의 pull request policy를 보려면 --로 가자.  
+이 글은 이해를 돕기 위한 글이다. 우리 팀의 pull request policy를 보려면 아래 2. workflow로 가자.  
 참고한 글: https://github.com/cheese10yun/github-project-management  
 깃허브 설명서: https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests
 ## 1-1. Git & GitHub
@@ -82,11 +82,11 @@ open된 pull request는 원본 소유자나 collaborator들이 수락(Merge 버�
 Yet, we are using code reviews and pull request for our enhancement.  
 
 **전체 흐름은 이러하다:**  
-1. 이슈 발급(분배) [x]  
-2. 이슈기반 브랜치에서 작업 [ ]
-3. 작업이 끝나면 pull request [ ]
-4. 코드 리뷰 [ ]
-5. pull request 반영(Merge), issue close [ ]  
+1. 이슈 발급(분배)
+2. 이슈기반 브랜치에서 작업
+3. 작업이 끝나면 pull request
+4. 코드 리뷰
+5. pull request 반영(Merge), issue close  
 6. 다 완료되면 1주일동안 실제로 사용해보기(버그, 불편한점 제보)
 7. 릴리즈
 
