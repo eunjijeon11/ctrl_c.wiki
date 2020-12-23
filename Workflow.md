@@ -14,9 +14,8 @@ Through this, you can understand deeper about our following workflow.
 ## 1-1. Git & GitHub
 먼저 깃과 깃허브에 대해서 정확히 이해하고 있어야한다.  
 - 깃: 소스코드를 버전별로 관리해주는 시스템  
-- 깃허브: 깃을 활용하여 코드를 온라인에 저장하는 서버나 저장소라고 생각하면 될 것 같다. 깃허브 내에서 제공하는 여러 기능을 활용하면 더 효율적인 작업이 가능하다. 
-
-//이미지  
+- 깃허브: 깃을 활용하여 코드를 온라인에 저장하는 서버나 저장소라고 생각하면 될 것 같다. 깃허브 내에서 제공하는 여러 기능을 활용하면 더 효율적인 작업이 가능하다.  
+![local&clone](https://www.google.com/url?sa=i&url=https%3A%2F%2Ftrailhead.salesforce.com%2Fen%2Fcontent%2Flearn%2Fprojects%2Fdevelop-app-with-salesforce-cli-and-source-control%2Fadd-salesforce-dx-project-to-source-control&psig=AOvVaw1lzoAiH-l5eqiWc9uSIJX4&ust=1608793020946000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCMjb4srE4-0CFQAAAAAdAAAAABAD)  
 서버(깃허브)에 레포지터리가 존재하고, 로컬 컴퓨터에서 git을 이용해 그 레포지터리를 clone 하여 사용한다.  
 - **clone**  
 깃허브에 있는 레포지터리를 로컬 컴퓨터로 받아올 수 있다. 단순한 다운로드의 개념이 아니라 서버와 로컬 컴퓨터가 서로 연결이 되어있다!  
@@ -49,7 +48,7 @@ commit한 내용을 서버에 반영하는 것이다. 따라서 commit이 먼저
 ## 1-3. Branches🔱
 깃에는 브랜치라는 개념이 존재한다.  
 브랜치는 말 그대로 Branch(가지)인데, 나무에서 가지가 뻗어나가면 서로 다른 길로 진행하듯이 마스터 브랜치와 다른 내용을 가지는 브랜치를 생성할 수 있다.  
-//이미지  
+![branch](https://www.google.com/url?sa=i&url=https%3A%2F%2Fvelog.io%2F%40cos%2FGithub%25EC%2597%2590%25EC%2584%259C-%25ED%2598%2591%25EC%2597%2585%25ED%2595%2598%25EB%258A%2594-%25EB%25B0%25A9%25EB%25B2%2595&psig=AOvVaw1vso9SVD0AGQYkmKwMiEsW&ust=1608792937405000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCOC0ifnE4-0CFQAAAAAdAAAAABAD)  
 이렇게 하면 새로운 기능을 만들다가도 잘못된 것 같으면 브랜치를 버리고 마스터 브랜치로 돌아갈 수도 있고, 협업을 할때 서로 꼬이는 일이 덜하여 편리하다.  
 - **origin & local**  
 브랜치에는 주가지 종류가 있다. origin은 서버에 올라와있고 모두가 공유하는 브랜치이고, local은 자기 컴퓨터에서만 볼 수 있는 브랜치이다. origin 브랜치는 origin/master 이런식으로 표시된다.
