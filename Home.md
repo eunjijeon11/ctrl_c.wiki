@@ -8,7 +8,7 @@ We are going to introduce our workflow, Pull Request policy, and schedules for o
 **🌈 These are our team members:**  
 ❤ eunjijeon11  🚀 _team leader_  
 🧡 malmomal  🖌 _designer_  
-💛 yeonjukim  🛠 _broke her laptop..._  
+💛 sungjujeon  🛠 _code slave_  
 💚 Jihyeon195  🐥 _newcomer_  
 💙 yeonjupyo  🌱 _newcomer_  
 
