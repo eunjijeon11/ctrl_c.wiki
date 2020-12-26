@@ -115,7 +115,7 @@ ______________________________
 
 +만약 추후에 issue를 추가하고 싶으면 추가하여도 된다(추가 기능, 버그제보)
 ## 2-2. 이슈기반 브랜치에서 작업  
-[위의 설명글](#1-5.-issue-기반-branch-만들기-✨중요✨)에서 issue 기반 branch 만드는 법을 참고하여 자신의 issue를 해결해나간다.  
+[위의 설명글](https://github.com/eunjijeon11/ctrl_c/wiki/Workflow#1-5-issue-%EA%B8%B0%EB%B0%98-branch-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%A4%91%EC%9A%94)에서 issue 기반 branch 만드는 법을 참고하여 자신의 issue를 해결해나간다.  
 - **중간에 어려운 부분이 생겨서 도움을 받고 싶을 때, 코드를 공유하는 좋은 방법:**  
     1. 자기 브랜치에 push를 한 다음에, pull request에 가서 new pull request를 누른다.  
     2. base: master ⬅ compare: _____이 부분에 자기 브랜치를 선택한다.  
