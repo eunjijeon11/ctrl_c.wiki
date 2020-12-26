@@ -80,8 +80,8 @@ issue가 해결/완료되면 close된다.
 링크: https://github.com/eunjijeon11/ctrl_c/issues
 ## 1-5. Issue 기반 Branch 만들기 **✨중요✨**
 우선 안드로이드 스튜디오에서 한가지 설정을 바꾸어야한다.  
-1. file->settings->Tasks->servers에서 서버를 추가한다.  
-2. Host: https://github.com, Repository: eunjijeon11/ctrl_c, API token:은 보내준 API token을 입력칸에 쓴다.  
+1. file->settings->Tasks->servers에서 서버를 추가한다. 로그인하라고 뜨면 아이디/비번으로는 에러가 날 것이다(왜 그런지는 모르겠다..) 에러나면...전화해...   
+2. Host: https://github.com, Repository: eunjijeon11/ctrl_c, API token:개인 토큰을 입력한다  
 3. Test를 눌렀을 때 success가 뜨면 세팅을 종료시킨다.  
 4. shift+Alt+N을 누르면 Task를 선택할 수 있다. Task를 선책하면 Branch를 생성하는 창이 뜨는데, 여기서 Branch이름은 "사용자이름(영어)_#이슈넘버" 이렇게 짓기로 하자!
     ```
