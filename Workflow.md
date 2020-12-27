@@ -89,7 +89,6 @@ issue가 해결/완료되면 close된다.
     ```
     예시: eunji_#3
     ```
-    branch를 생성할 때 보면 master 브랜치에서 만들것인지, origin/master에서 만들것인지를 정할 수 있다. origin/master를 선택하자!
 ## 1-6. Pull Request (PR)
 pull request는 브랜치를 merge할 때 쓰이는 기능이다. PR도 이슈의 일종이어서 고유 넘버가 붙는다.
 - **open**  
