@@ -51,6 +51,7 @@ commit한 내용을 서버에 반영하는 것이다. 따라서 commit이 먼저
 ![Simplified-version-of-the-gitflow-branching-model-adapted-from-8](https://user-images.githubusercontent.com/61264183/102970336-b27eb480-453a-11eb-83cb-8713fe2dd4b7.png)   
 사진의 동그라미는 커밋을 의미하고, 각 줄이 브랜치이다.
 이렇게 하면 새로운 기능을 만들다가도 잘못된 것 같으면 브랜치를 버리고 마스터 브랜치로 돌아갈 수도 있고, 협업을 할때 서로 꼬이는 일이 덜하여 편리하다.  
+우리 팀의 브랜치 현황은 [코드 탭](https://github.com/eunjijeon11/ctrl_c/branches)이나 [네트워크](https://github.com/eunjijeon11/ctrl_c/network)에서 볼 수 있다.  
 - **origin & local**  
 브랜치에는 주가지 종류가 있다. origin은 서버에 올라와있고 모두가 공유하는 브랜치이고, local은 자기 컴퓨터에서만 볼 수 있는 브랜치이다. origin 브랜치는 origin/master 이런식으로 표시된다.
 - **Merge Branch**  
