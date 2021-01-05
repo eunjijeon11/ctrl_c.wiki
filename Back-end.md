@@ -287,9 +287,60 @@ public class DBOpenHelper {
     |return형|함수|설명|
     |---|---|---|
     |boolean|insertSubject(SubjectData subjectData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
-    |boolean|updateSubject(long id, SUbjectData, subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
+    |boolean|updateSubject(long id, SUbjectData subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
 * 시간표 디비 관련 함수
     |return형|함수|설명|
     |---|---|---|
     |boolean|insertClasses(SubjectData subjectData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
     |boolean|updateClasses(long id, SUbjectData, subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
+
+이 함수들을 사용할 때는 우선 DBOpenHelper 변수를 선언한 후 사용하면 된다.
+```java
+public class MainActivity extends AppCompatActivity {
+    DBOpenHelper dbOpenHelper;
+    String ALARM_DB = "alarm"
+    
+        //onCreate 내부
+        dbOpenHelper.open(ALARM);
+}
+```  
+cursor를 사용해서 데이터를 읽는 방법을 알아보자.
+```java
+ArrayList<String> arrayIndex = new ArrayList<>();
+
+//onCreate 내부
+Cursor cursor = dbOpenHelper.selectColumns(SUBJECT);
+while (cursor.moveToNext()) {
+    String tempIndex = cursor.getString(cursor.getColumnIndex("_id"));
+    String tempSubjectName = cursor.getString(cursor.getColumnIndex("subjectName"));
+    String tempID = cursor.getString(cursor.getColumnIndex("id"));
+    String tempPW = cursor.getString(cursor.getColumnIndex("password"));
+    int tempColor = cursor.getInt(cursor.getColumnIndex("color"));
+    String tempAlarmTime = cursor.getString(cursor.getColumnIndex("alarm_before"));
+    boolean tempUseAlarm = (cursor.getInt(cursor.getColumnIndex("useAlarm")) != 0);
+    arrayIndex.add(tempIndex);
+    }
+cursor.close(); //DBOpenHelper의 close와는 다른 함수이다. Cursor 클라스의 함수니까...이걸 이해하면 객체지향 이해 성공!
+```
+index를 저장해둬야 나중에 데이터 삭제, 업뎃이 가능하다.
+```java
+//position은 클릭된 리사이클러뷰 position
+String SUBJECT = "subject";
+Long nowIndex = Long.parseLong(arrayIndex.get(position));
+dbOpenHelper.deleteColumn(nowIndex, SUBJECT);
+```
+DB를 `open()`하면 꼭 `close()`를 해줘야한다.
+```java
+@Override
+protected void onPause() {
+    super.onPause();
+    dbOpenHelper.close(SUBJECT);
+} //현재 화면에서 다른 화면으로 넘어갈 때 닫기
+
+@Override
+protected void onResume() {
+    super.onResume();
+    dbOpenHelper.open(SUBJECT);
+} //화면이 다시 시작되면 열기
+```
+`onPause()`, `onResume()`, `onCreate()`에 관한건 activity 생명주기나 fragment 생명주기를 참고하면 됨!
