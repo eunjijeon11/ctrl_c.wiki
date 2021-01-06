@@ -106,11 +106,15 @@ public class DataBases {
         public static final String ALARM_NAME = "alarmName";
         public static final String HOUR = "hour";
         public static final String MIN = "min";
+        public static final String USE_DAY = "useDay";
+        public static final String  ON_OFF = "onOff";
         public static final String CREATE = "create table if not exists " + TABLE_NAME +
                 "(" + _ID + " integer primary key autoincrement, "
                 + ALARM_NAME + " text not null , "
                 + HOUR + " integer not null , "
-                + MIN + " integer not null );";
+                + MIN + " integer not null , "
+                + USE_DAY + " text not null , "
+                + ON_OFF + " integer not null );";
     }
 
     public static final class CreateSubjectDB implements BaseColumns {
@@ -155,20 +159,20 @@ public class DataBases {
 ```
 위에서부터 알람, 과목, 시간표 순이다. 여기에서는 column의 종류를 정해줄 필요가 있는데, 엑셀의 A,B,C,D...를 대신한다고 생각하면 된다. _ID는 엑셀의 1,2,3,4...를 뜻하고, 정수이며 자동으로 증가한다. CREATE라는 문자열은 나중에 SQliteOpenHelper에서 onCreate가 호출되었을 때 사용될 것이다. 저게 Query로 데이터베이스를 만드는 코드이다.
 * alarmDB의 생김새  
-    | _ID | alarmName | hour | min |  
-    |:---:|:---:|:---:|:---:|
-    |1|기상|7|30|
-    |2|운동|16|0|
+    |_ID|alarmName|hour|min|useDay|onOff|
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    |1|"기상"|7|30|"1011010"|true|
+    |2|"운동"|16|0|"0110111"|false|
 * timetableDB의 생김새
     | _ID | mon | tue | wed |thu|fri|sat|sun|
     |:---:|:---:|:---:|:---:|:---|:---:|:---:|:---:|
-    |1|과학|국어|수학|음악|창체|
-    |2|체육|정보|종교|예배|불어|
+    |1|"과학"|"국어"|"수학"|"음악"|"창체"|
+    |2|"체육"|"정보"|"종교"|"예배"|"불어"|
 * subjectDB의 생김새
     | _ID |subjectName|id|password|color|alarmBefore|useAlarm|
     |:---:|:---:|:---:|:---:|:---|:---:|:---:|
-    |1|과학|1111111111|1234|23487|5|1|
-    |2|체육|2222222222|12345|38470| |0|
+    |1|"과학"|"1111111111"|"1234"|23487|5|1|
+    |2|"체육"|"2222222222"|"12345"|38470| |0|
 
 ### 2. public class DBOpenHelper
 아래 내용을 이해하려 하진 말고... 그냥 이런 식이라는 것만 알면 된다. 편의상 알람 데이터베이스에 관한 것 빼고 지워놓았다.
@@ -234,8 +238,41 @@ public class DBOpenHelper {
     }
 
     //insert
+    public boolean insertAlarm(AlarmData alarmData) {
+        ContentValues values = new ContentValues();
+
+        values.put(DataBases.CreateAlarmDB.ALARM_NAME, alarmData.getAlarmName());
+        values.put(DataBases.CreateAlarmDB.HOUR, alarmData.getHour());
+        values.put(DataBases.CreateAlarmDB.MIN, alarmData.getMin());
+        boolean[] Day = alarmData.getDay();
+        String useDay = "";
+        for (boolean b : Day) {
+            String  dayInt = b ? "1" : "0";
+            useDay = useDay.concat(dayInt);
+        }
+        values.put(DataBases.CreateAlarmDB.USE_DAY, useDay);
+        values.put(DataBases.CreateAlarmDB.ON_OFF, alarmData.getOnOff() ? 1 : 0);
+
+        return aDB.insert(DataBases.CreateAlarmDB.TABLE_NAME, null, values) > 0;
+    }
 
     //update(수정)
+    public boolean updateAlarm(long id, AlarmData alarmData) {
+        ContentValues values = new ContentValues();
+
+        values.put(DataBases.CreateAlarmDB.ALARM_NAME, alarmData.getAlarmName());
+        values.put(DataBases.CreateAlarmDB.HOUR, alarmData.getHour());
+        values.put(DataBases.CreateAlarmDB.MIN, alarmData.getMin());
+        boolean[] Day = alarmData.getDay();
+        String useDay = "";
+        for (boolean b : Day) {
+            useDay = useDay.concat(String.valueOf(b));
+        }
+        values.put(DataBases.CreateAlarmDB.USE_DAY, useDay);
+        values.put(DataBases.CreateAlarmDB.ON_OFF, alarmData.getOnOff() ? 1 : 0);
+
+        return aDB.update(DataBases.CreateAlarmDB.TABLE_NAME, values, "_id=" + id, null) > 0;
+    }
 
     public boolean deleteColumn(long id, String DBName) {
         boolean isDelete = false;
@@ -281,12 +318,13 @@ public class DBOpenHelper {
 * 알람 디비 관련 함수
     |return형|함수|설명|
     |---|---|---|
-    |
+    |boolean|insertAlarm(AlarmData alarmData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
+    |boolean|updateAlarm(long id, AlarmData alarmData|해당 위치에 있던 데이터를 새 데이터로 바꿈|
 * 과목 디비 관련 함수
     |return형|함수|설명|
     |---|---|---|
     |boolean|insertSubject(SubjectData subjectData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
-    |boolean|updateSubject(long id, SUbjectData subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
+    |boolean|updateSubject(long id, SubjectData subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
 * 시간표 디비 관련 함수
     |return형|함수|설명|
     |---|---|---|
