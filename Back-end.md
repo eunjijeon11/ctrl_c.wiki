@@ -66,8 +66,8 @@
 * 시간표 디비 관련 함수
     |return형|함수|설명|
     |---|---|---|
-    |boolean|insertClasses(SubjectData subjectData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
-    |boolean|updateClasses(long id, SUbjectData, subjectData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
+    |boolean|insertClasses(String[] classes, rowData mData)|새 데이터를 데이터베이스 마지막 줄에 추가한다.|
+    |boolean|updateClasses(long id, String[] classes, rowData mData)|해당 위치에 있던 데이터를 새 데이터로 바꿈|
 
 이 함수들을 사용할 때는 우선 DBOpenHelper 변수를 선언한 후 사용하면 된다.
 ```java
