@@ -169,6 +169,13 @@ public class MainActivity extends AppCompatActivity {
             }
 
             //...가져온 데이터를 이용하기(리사이클러뷰에 추가하기 등등)...
+            AlarmData tempData = new AlarmData();
+            alarmData.setAlarmName(tempAlarmName);
+            alarmData.setHour(tempHour);
+            alarmData.setMin(tempMin);
+            alarmData.setUseDay(useDay);
+            alarmData.setOnOff(tempOnOff);
+            adapter.items.add(tempData);
 
             //id 저장하기
             arrayIndex.add(tempIndex);
