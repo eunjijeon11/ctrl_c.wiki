@@ -160,7 +160,7 @@ public class MainActivity extends AppCompatActivity {
             int tempHour = cursor.getInt(cursor.getColumnIndex("Hour"));
             int tempMin = cursor.getInt(cursor.getColumnIndex("Min"));
             String tempUseDay = cursor.getString(cursor.getColumnIndex("useDay"));
-            boolean tempOnOff = (cursor.getInt(cursor.getColumnIndex("onOff")) == 1);
+            boolean tempOnOff = (cursor.getInt(cursor.getColumnIndex("onOff")) == 1); //숫자인 onOff를 boolean으로 만들기
 
             //useDay를 boolean 형 리스트로 만들기
             ArrayList<boolean> useDay = new ArrayList<>();
@@ -176,8 +176,12 @@ public class MainActivity extends AppCompatActivity {
         cursor.close();
 
         AlarmData alarmData = new AlarmData();
-        alarmData.setAlarmName("기상"); //이거 외에도 설정해주기
-        dbOpenHelper.insertAlarm(alarmData); //마지막에 추가
+        alarmData.setAlarmName("기상");
+        alarmData.setHour(16);
+        alarmData.setMin(30);
+        alarmData.setUseDay([true,false,true,true,false,true,true]);
+        alarmData.setOnOff(true);
+        dbOpenHelper.insertAlarm(alarmData);
         arrayIndex.add(arrayIndex.get(arrayIndex.size()) + 1); //마지막 id보다 +1해서 저장
         
         dbOpenHelper.updateAlarm(arrayIndex.get(5), alarmData); //6번째 데이터를 alarmData로 바꿈
