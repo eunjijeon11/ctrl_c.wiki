@@ -114,7 +114,7 @@ id = Long.parseLong(arrayIndex.get(position)); //position은 정수임
 dbOpenHelper.updateSubject(id, subjectData);
 
 ```
-데이터베이스마다 함수이름이 다르고 () 안에 들어가는 게 다르니까 위에서 잘 확인해야한다.
+데이터베이스마다 함수이름이 다르고 () 안에 들어가는 게 다르니까 위의 함수목록에서 잘 확인해야한다.
 
 **4.데이터 삭제하기**
 ```java
