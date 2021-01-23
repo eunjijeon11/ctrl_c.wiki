@@ -200,7 +200,8 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 ## 알람데이터베이스 플로우
-![alarmDataBase flow](알람데이터베이스.png)
+<img src="https://user-images.githubusercontent.com/61264183/105577661-57044880-5dbe-11eb-92dd-3a083e5f9c8e.png" width="800" height="800">  
+
 ## 객체지향의 이해
 (안봐도 되긴 하지만,,,)  
 자바를 사용하다보면 C나 python이랑은 다른 점이 드러난다. 자바는 객체지향언어(object oriented)인데, 초보자가 보기에는 개념이 살짝 어려울 수도 있지만, 위의 내용을 보다 낫게 이해하기 위해서 설명하려고 한다.
@@ -209,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
 ```java
 int a = 0;
 ```
-int, string, float, char, arrayList, Map등 여러가지 자료형이 있다. 위에 나열한 자료형들은 파이썬이나 C 등 다른 언어에서도 볼 수 있다. 하지만 TextView, RecyclerView, Button 등등은 안드로이드 스튜디오에서만 볼 수 있는 형태이다. 이 친구들은 안드로이드 스튜디오에서 미리 어떤 형태인지, 어떤 기능을 가지는지 클라스(class)로 정의해놓은 것이다.  
+변수에는 int, string, float, char, arrayList, Map등 여러가지 자료형이 있다. 위에 나열한 자료형들은 파이썬이나 C 등 다른 언어에서도 볼 수 있다. 하지만 TextView, RecyclerView, Button 등등은 안드로이드 스튜디오에서만 볼 수 있는 형태이다. 이 친구들은 안드로이드 스튜디오에서 미리 어떤 형태인지, 어떤 기능을 가지는지 클라스(class)로 정의해놓은 것이다.  
 클라스 변수는 이들과 비슷하다고 생각하면 된다(실제로 같은 개념은 아닌데, 초보자 입장에선 이게 편하다). 클라스를 변수로 사용하자! 이게 객체지향의 특징인 것 같다.  
 
 예를 들어서 여기 hat이라는 class를 정의한다고 해보자. 모자는 여러가지 속성을 가질 것이다.
