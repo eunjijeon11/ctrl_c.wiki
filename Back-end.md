@@ -202,6 +202,8 @@ public class MainActivity extends AppCompatActivity {
 ## 알람데이터베이스 플로우
 <img src="https://user-images.githubusercontent.com/61264183/105577661-57044880-5dbe-11eb-92dd-3a083e5f9c8e.png" width="800" height="800">  
 
+intent에 관련된 내용은 [이 글](https://blog.naver.com/eunjiamy/221853888036)에 정리해두었다.
+
 ## 객체지향의 이해
 (안봐도 되긴 하지만,,,)  
 자바를 사용하다보면 C나 python이랑은 다른 점이 드러난다. 자바는 객체지향언어(object oriented)인데, 초보자가 보기에는 개념이 살짝 어려울 수도 있지만, 위의 내용을 보다 낫게 이해하기 위해서 설명하려고 한다.
