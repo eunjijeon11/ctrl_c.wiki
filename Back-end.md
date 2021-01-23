@@ -163,9 +163,9 @@ public class MainActivity extends AppCompatActivity {
             boolean tempOnOff = (cursor.getInt(cursor.getColumnIndex("onOff")) == 1); //숫자인 onOff를 boolean으로 만들기
 
             //useDay를 boolean 형 리스트로 만들기
-            ArrayList<boolean> useDay = new ArrayList<>();
+            boolean[] useDay = [false,false,false,false,false,false,false];
             for (int i=0;i<7;i++) {
-               useDay.add(tempUseDay[i] == 1);
+               useDay[i] = (tempUseDay[i] == 1);
             }
 
             //...가져온 데이터를 이용하기(리사이클러뷰에 추가하기 등등)...
