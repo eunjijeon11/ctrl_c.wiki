@@ -19,10 +19,10 @@
 
 위에서부터 알람, 시간표, 과목 순이다.(데이터는 예시)
 * alarmDB의 생김새  
-    |_ID|alarmName|hour|min|useDay|onOff|
-    |:---:|:---:|:---:|:---:|:---:|:---:|
-    |1|"기상"|7|30|"1011010"|1|
-    |2|"운동"|16|0|"0110111"|0|
+    |_ID|alarmName|hour|min|onOff|
+    |:---:|:---:|:---:|:---:|:---:|
+    |1|"기상"|7|30|1|
+    |2|"운동"|16|0|0|
 * timetableDB의 생김새
     | _ID | mon | tue | wed |thu|fri|sat|sun|
     |:---:|:---:|:---:|:---:|:---|:---:|:---:|:---:|
@@ -159,21 +159,13 @@ public class MainActivity extends AppCompatActivity {
             String tempAlarmName = cursor.getString(cursor.getColumnIndex("alarmName"));
             int tempHour = cursor.getInt(cursor.getColumnIndex("Hour"));
             int tempMin = cursor.getInt(cursor.getColumnIndex("Min"));
-            String tempUseDay = cursor.getString(cursor.getColumnIndex("useDay"));
             boolean tempOnOff = (cursor.getInt(cursor.getColumnIndex("onOff")) == 1); //숫자인 onOff를 boolean으로 만들기
-
-            //useDay를 boolean 형 리스트로 만들기
-            boolean[] useDay = [false,false,false,false,false,false,false];
-            for (int i=0;i<7;i++) {
-               useDay[i] = (tempUseDay[i] == 1);
-            }
 
             //...가져온 데이터를 이용하기(리사이클러뷰에 추가하기 등등)...
             AlarmData tempData = new AlarmData();
             alarmData.setAlarmName(tempAlarmName);
             alarmData.setHour(tempHour);
             alarmData.setMin(tempMin);
-            alarmData.setUseDay(useDay);
             alarmData.setOnOff(tempOnOff);
             adapter.items.add(tempData);
 
@@ -186,7 +178,6 @@ public class MainActivity extends AppCompatActivity {
         alarmData.setAlarmName("기상");
         alarmData.setHour(16);
         alarmData.setMin(30);
-        alarmData.setUseDay([true,false,true,true,false,true,true]);
         alarmData.setOnOff(true);
         dbOpenHelper.insertAlarm(alarmData);
         arrayIndex.add(arrayIndex.get(arrayIndex.size()) + 1); //마지막 id보다 +1해서 저장
