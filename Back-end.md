@@ -104,7 +104,9 @@ cursor.close(); //커서 다 쓰면 꼭 닫아줘야함
 ```java
 자료형 변수이름 = cursor.get자료형(cursor.getColumnIndex("column이름"))
 String tempData = cursor.getString(cursor.getColumnIndex("column")) //ex
-```
+```  
+이처럼 데이터베이스에서 커서를 이용해 데이터를 불러오면 column 별로 각각 불려진다.
+하지만 데이터를 추가할 때는 다르다.
 **3.데이터 추가/수정하기**  
 ```java
 //데이터 추가
@@ -114,7 +116,14 @@ id = Long.parseLong(arrayIndex.get(position)); //position은 정수임
 dbOpenHelper.updateSubject(id, subjectData);
 
 ```
-데이터베이스마다 함수이름이 다르고 () 안에 들어가는 게 다르니까 위의 함수목록에서 잘 확인해야한다.
+예시에 나온 것은 subject DB 관련 함수인데, 위에 함수 소개할 때 나온것처럼 ( ) 안에는 각 함수에 맞는 인자를 넣어줘야한다.  
+alarm DB는 AlarmData, subject DB는 SubjectData, timetable DB는 해당 교시 월~일의 과목 이름과 그 교시에 해당하는 rowData를 인자로 가진다.  
+AlarmData, SubjectData, rowData는 모두 *클라스 변수*이다. 클라스변수에 대한 설명은 맨 아래에 자세히 쓰여있고, 간단히 사용법만 알아보자면
+```java
+AlarmData alarmData = new AlarmData();
+alarmData.setAlarmName("기상");
+```
+이런식으로 알람이름, 시작시간, 사용여부 등을 함수를 이용해서 설정해주면 된다. 어떤 어떤 함수가 있는지는 안드로이드 스튜디오 파일에서 AlarmData, SubjectData, rowData 자바 파일을 찾아 들어가보면 나와있다! 더 자세한 예제는 아래에 있다.
 
 **4.데이터 삭제하기**
 ```java
@@ -139,7 +148,7 @@ protected void onResume() {
 `onPause()`, `onResume()`, `onCreate()`에 관한건 activity 생명주기나 fragment 생명주기를 참고하면 됨!
 
 ## 예제
-최종적으로 사용방법이 정리된 예제를 써보았다. alarm DB 쪽으로 써봤다!
+최종적으로 사용방법이 정리된 예제를 써보았다. alarm DB 관련해서 써봤다!
 ```java
 public class MainActivity extends AppCompatActivity {
     DBOpenHelper dbOpenHelper;
