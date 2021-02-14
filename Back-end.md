@@ -162,7 +162,7 @@ public class MainActivity extends AppCompatActivity {
         dbOpenHelper = new DBOpenHelper(this);
         dbOpenHelper.open("alarm");
 
-        Cursor cursor = dbOpenHelper.selectColumns(SUBJECT);
+        Cursor cursor = dbOpenHelper.selectColumns("alarm");
         while (cursor.moveToNext()) {
             String tempIndex = cursor.getString(cursor.getColumnIndex("_id"));
             String tempAlarmName = cursor.getString(cursor.getColumnIndex("alarmName"));
