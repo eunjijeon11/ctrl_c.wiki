@@ -2,9 +2,9 @@ In this page, we are introducing git & github.
 Through this, you can understand deeper about our following workflow.
 
 목차  
-- [about github](#1.-about-github)
-- [workflow](#2.-workflow)
-- [schedule](#3.-schedule)
+- [about github](#1-about-github)
+- [workflow](#2-workflow)
+- [schedule](#3-schedule)
 
 --------------------------------------------------------
 # 1. About GitHub
